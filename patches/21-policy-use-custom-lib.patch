@@ -1,5 +1,5 @@
 diff --git a/build/.moduleignore b/build/.moduleignore
-index 7dcc5d7e032..210ed7b68be 100644
+index fbfbf2c2d93..d97fbc4c923 100644
 --- a/build/.moduleignore
 +++ b/build/.moduleignore
 @@ -157,9 +157,11 @@ vsda/**
@@ -65,7 +65,7 @@ index bd5958cbf0b..b45f99b9b56 100644
 +		<string>bradford-tech</string>
  		<key>PayloadType</key>
 diff --git a/eslint.config.js b/eslint.config.js
-index 3aa025e140c..1ec7b431435 100644
+index 54ad5ea0a89..cea1247cfe9 100644
 --- a/eslint.config.js
 +++ b/eslint.config.js
 @@ -1522,3 +1522,3 @@ export default [
@@ -74,44 +74,44 @@ index 3aa025e140c..1ec7b431435 100644
 +						'@vscodium/policy-watcher',
  						'@vscode/proxy-agent',
 diff --git a/package.json b/package.json
-index 61651652a56..9f8a637944e 100644
+index 95a583459e8..658b96720f9 100644
 --- a/package.json
 +++ b/package.json
-@@ -134,3 +134,3 @@
+@@ -133,3 +133,3 @@
      "@vscode/os-proxy-resolver": "^0.4.0",
 -    "@vscode/policy-watcher": "^1.7.0",
 +    "@vscodium/policy-watcher": "^1.3.2-252465",
      "@vscode/proxy-agent": "^0.46.0",
 diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
-index 154188ad241..597541727e5 100644
+index a996df52a06..0db07557f05 100644
 --- a/pnpm-lock.yaml
 +++ b/pnpm-lock.yaml
-@@ -251,5 +251,2 @@ importers:
+@@ -246,5 +246,2 @@ importers:
          version: 0.4.0
 -      '@vscode/policy-watcher':
 -        specifier: ^1.7.0
 -        version: 1.7.0
        '@vscode/proxy-agent':
-@@ -290,2 +287,5 @@ importers:
+@@ -285,2 +282,5 @@ importers:
          version: 3.3.7-258424
 +      '@vscodium/policy-watcher':
 +        specifier: ^1.3.2-252465
 +        version: 1.3.2-255408
        '@xterm/addon-clipboard':
-@@ -5755,6 +5755,2 @@ packages:
+@@ -5762,6 +5762,2 @@ packages:
  
 -  '@vscode/policy-watcher@1.7.0':
 -    resolution: {integrity: sha512-l6N5iJnPoAQpRVm1TPP7fOHO9TrT2W/cbn/SwFT0yfXwoE8veq9waFwblxcmfqJCzUNSEYouMWhuMhnc67kkPA==}
 -    engines: {node: '>=22'}
 -
    '@vscode/prompt-tsx@0.4.0-alpha.8':
-@@ -5930,2 +5926,5 @@ packages:
+@@ -5889,2 +5885,5 @@ packages:
  
 +  '@vscodium/policy-watcher@1.3.2-255408':
 +    resolution: {integrity: sha512-0KERmB+VkSz9hvFWEDGalCpxQ9+qjLaUazXMBkzWQ9SjKPaD6zU9u6wA4/OUu816JnvCFEeJYEe9WcDZPnKQ1w==}
 +
    '@webassemblyjs/ast@1.14.1':
-@@ -16550,7 +16549,2 @@ snapshots:
+@@ -16376,7 +16375,2 @@ snapshots:
  
 -  '@vscode/policy-watcher@1.7.0':
 -    dependencies:
@@ -119,7 +119,7 @@ index 154188ad241..597541727e5 100644
 -      node-addon-api: 8.9.2
 -
    '@vscode/prompt-tsx@0.4.0-alpha.8': {}
-@@ -16831,2 +16825,7 @@ snapshots:
+@@ -16591,2 +16585,7 @@ snapshots:
  
 +  '@vscodium/policy-watcher@1.3.2-255408':
 +    dependencies:
@@ -128,10 +128,10 @@ index 154188ad241..597541727e5 100644
 +
    '@webassemblyjs/ast@1.14.1':
 diff --git a/pnpm-workspace.yaml b/pnpm-workspace.yaml
-index 0f62373bcaa..a996bd9be8e 100644
+index dafa6490745..e3b5a1a4bfb 100644
 --- a/pnpm-workspace.yaml
 +++ b/pnpm-workspace.yaml
-@@ -103,3 +103,3 @@ allowBuilds:
+@@ -107,3 +107,3 @@ allowBuilds:
    '@vscode/native-watchdog@1.4.6': true
 -  '@vscode/policy-watcher@1.7.0': true
 +  '@vscodium/policy-watcher@1.3.2-255408': true
