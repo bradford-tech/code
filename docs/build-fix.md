@@ -58,6 +58,11 @@ Historical failure classes, most→least common:
   literals introduced by a patch.
 - **Native module ABI mismatch** (`NODE_MODULE_VERSION`) after a Node version
   bump — check `.nvmrc` against upstream's `vscode/.nvmrc`.
+- **Node patch-version floor.** Upstream's `build/npm/preinstall.ts` rejects
+  any Node older than `vscode/.nvmrc` within the same major ("Please use
+  Node.js v24.22.3 or newer"), and CI installs the version in *our* `.nvmrc`.
+  1.149.0 raised it 24.22.1 → 24.22.3. Bump `.nvmrc` with every pin bump that
+  raises upstream's.
 - **Package-manager migration.** 1.146.0 moved upstream from npm to pnpm
   (`packageManager: pnpm@x.y.z`): every `package-lock.json` and the root
   `.npmrc` vanished, so five patches failed with "No such file or directory"
@@ -266,6 +271,13 @@ Then `git diff` the lockfile into the patch.
   a module and alias its SDK types locally rather than chasing importers. Run
   a relative-import resolver over `src/` on both the old and new stacks and
   diff the results; grep is not enough.
+- When upstream drops a native dependency from its own tree, it also drops
+  the `allowBuilds` entry — but a `@vscodium/*` swap may still pull it in.
+  1.149.0's `@vscode/vsce@4.1.1` no longer needs `keytar`, so upstream removed
+  `keytar@7.9.0: true` from `build/pnpm-workspace.yaml`; our
+  `@vscodium/vsce@3.6.1` still depends on it and the `build/` postinstall died
+  with `ERR_PNPM_IGNORED_BUILDS`. `00-vsce-use-custom-lib` now re-adds it.
+  This class only shows up in `ci-verify.sh`, never in a dry-apply.
 - When upstream drops the dependency a patch exists to move or swap (1.147.0
   removed `tree-sitter` from `build/package.json`, emptying the old
   `30-build-add-missing-dependencies`), delete the patch rather than rebasing it.
