@@ -1,16 +1,16 @@
 diff --git a/remote/package.json b/remote/package.json
-index 9406c0cf67e..20985238150 100644
+index 440a3d67455..55635d9e71e 100644
 --- a/remote/package.json
 +++ b/remote/package.json
-@@ -58,2 +58,3 @@
+@@ -57,2 +57,3 @@
      "tas-client": "0.4.6",
 +    "tslib": "^2.6.3",
      "vscode-oniguruma": "1.7.0",
 diff --git a/remote/pnpm-lock.yaml b/remote/pnpm-lock.yaml
-index 86a93923b5a..6075e9754e6 100644
+index fd258d77030..f419f4f1644 100644
 --- a/remote/pnpm-lock.yaml
 +++ b/remote/pnpm-lock.yaml
-@@ -184,6 +184,6 @@ importers:
+@@ -183,6 +183,6 @@ importers:
          specifier: ^3.2.13
 -        version: 3.2.13
 +        version: 3.2.13(tslib@2.9.1)
@@ -19,13 +19,13 @@ index 86a93923b5a..6075e9754e6 100644
 -        version: 3.2.13
 +        version: 3.2.13(tslib@2.9.1)
        '@microsoft/copilot-sdk':
-@@ -308,2 +308,5 @@ importers:
+@@ -304,2 +304,5 @@ importers:
          version: 0.4.6
 +      tslib:
 +        specifier: ^2.6.3
 +        version: 2.9.1
        vscode-oniguruma:
-@@ -334,6 +337,6 @@ importers:
+@@ -330,6 +333,6 @@ importers:
          specifier: ^3.2.13
 -        version: 3.2.13
 +        version: 3.2.13(tslib@2.9.1)
@@ -33,14 +33,14 @@ index 86a93923b5a..6075e9754e6 100644
          specifier: ^3.2.13
 -        version: 3.2.13
 +        version: 3.2.13(tslib@2.9.1)
-       '@vscode/codicons':
-@@ -981,2 +984,5 @@ packages:
+       '@vscode/diff':
+@@ -947,2 +950,5 @@ packages:
  
 +  tslib@2.9.1:
 +    resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 +
    tunnel-agent@0.6.0:
-@@ -1122,5 +1128,5 @@ snapshots:
+@@ -1085,5 +1091,5 @@ snapshots:
  
 -  '@microsoft/1ds-core-js@3.2.13':
 +  '@microsoft/1ds-core-js@3.2.13(tslib@2.9.1)':
@@ -48,7 +48,7 @@ index 86a93923b5a..6075e9754e6 100644
 -      '@microsoft/applicationinsights-core-js': 2.8.15
 +      '@microsoft/applicationinsights-core-js': 2.8.15(tslib@2.9.1)
        '@microsoft/applicationinsights-shims': 2.0.2
-@@ -1130,5 +1136,5 @@ snapshots:
+@@ -1093,5 +1099,5 @@ snapshots:
  
 -  '@microsoft/1ds-post-js@3.2.13':
 +  '@microsoft/1ds-post-js@3.2.13(tslib@2.9.1)':
@@ -56,16 +56,16 @@ index 86a93923b5a..6075e9754e6 100644
 -      '@microsoft/1ds-core-js': 3.2.13
 +      '@microsoft/1ds-core-js': 3.2.13(tslib@2.9.1)
        '@microsoft/applicationinsights-shims': 2.0.2
-@@ -1138,3 +1144,3 @@ snapshots:
+@@ -1101,3 +1107,3 @@ snapshots:
  
 -  '@microsoft/applicationinsights-core-js@2.8.15':
 +  '@microsoft/applicationinsights-core-js@2.8.15(tslib@2.9.1)':
      dependencies:
-@@ -1142,2 +1148,3 @@ snapshots:
+@@ -1105,2 +1111,3 @@ snapshots:
        '@microsoft/dynamicproto-js': 1.1.9
 +      tslib: 2.9.1
  
-@@ -1613,2 +1620,4 @@ snapshots:
+@@ -1544,2 +1551,4 @@ snapshots:
  
 +  tslib@2.9.1: {}
 +
