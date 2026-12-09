@@ -49,7 +49,7 @@ index 689b4ba5e5f..f4c972e6341 100644
 +					{ label: 'workspaceFolderBasename', detail: vscode.l10n.t("The name of the folder opened in BradfordCode without any slashes (/)") },
  					{ label: 'fileWorkspaceFolderBasename', detail: vscode.l10n.t("The current opened file workspace folder name without any slashes (/)") },
 diff --git a/extensions/configuration-editing/src/settingsDocumentHelper.ts b/extensions/configuration-editing/src/settingsDocumentHelper.ts
-index 60cb4a40403..6a1a0e0d733 100644
+index 0d1d911dee0..d2b083bff71 100644
 --- a/extensions/configuration-editing/src/settingsDocumentHelper.ts
 +++ b/extensions/configuration-editing/src/settingsDocumentHelper.ts
 @@ -125,3 +125,3 @@ export class SettingsDocument {
@@ -436,21 +436,21 @@ index 823985e945e..a4a18aa873b 100644
 +			vscode.l10n.t("Please open a folder in BradfordCode to use a TypeScript or JavaScript project"));
  		return;
 diff --git a/extensions/typescript-language-features/src/typescriptServiceClient.ts b/extensions/typescript-language-features/src/typescriptServiceClient.ts
-index b80665a3f4f..534ec0d3d43 100644
+index bdeb50df895..a0a2733c47c 100644
 --- a/extensions/typescript-language-features/src/typescriptServiceClient.ts
 +++ b/extensions/typescript-language-features/src/typescriptServiceClient.ts
-@@ -669,3 +669,3 @@ export default class TypeScriptServiceClient extends Disposable implements IType
+@@ -691,3 +691,3 @@ export default class TypeScriptServiceClient extends Disposable implements IType
  					prompt = vscode.window.showErrorMessage<vscode.MessageItem>(
 -						vscode.l10n.t("The JS/TS language service crashed 5 times in the last hour. The service will not be restarted.\nThis may be caused by a plugin contributed by one of these extensions: {0}.\nPlease try disabling these extensions before filing an issue against VS Code.", pluginExtensionList));
 +						vscode.l10n.t("The JS/TS language service crashed 5 times in the last hour. The service will not be restarted.\nThis may be caused by a plugin contributed by one of these extensions: {0}.\nPlease try disabling these extensions before filing an issue against BradfordCode.", pluginExtensionList));
  				} else {
-@@ -690,3 +690,3 @@ export default class TypeScriptServiceClient extends Disposable implements IType
+@@ -719,3 +719,3 @@ export default class TypeScriptServiceClient extends Disposable implements IType
  						prompt = vscode.window.showWarningMessage<vscode.MessageItem>(
 -							vscode.l10n.t("The JS/TS language service crashed.\nThis may be caused by a plugin contributed by one of these extensions: {0}.\nPlease try disabling these extensions before filing an issue against VS Code.", pluginExtensionList));
 +							vscode.l10n.t("The JS/TS language service crashed.\nThis may be caused by a plugin contributed by one of these extensions: {0}.\nPlease try disabling these extensions before filing an issue against BradfordCode.", pluginExtensionList));
  					} else if (!plugins.length) {
 diff --git a/extensions/vscode-api-tests/package.json b/extensions/vscode-api-tests/package.json
-index ef50e311040..1bb54e0e49d 100644
+index 9c3516233f8..3079a4dc2b1 100644
 --- a/extensions/vscode-api-tests/package.json
 +++ b/extensions/vscode-api-tests/package.json
 @@ -2,3 +2,3 @@
@@ -555,10 +555,10 @@ index aad3e1cebb8..3141a1fb1b6 100644
 +			'	// This can help in cases where you see rendering issues in BradfordCode.',
  			'	// "disable-hardware-acceleration": true',
 diff --git a/src/vs/code/electron-main/app.ts b/src/vs/code/electron-main/app.ts
-index 4152fb653c9..eb47e20a0b4 100644
+index 1ee42f125e9..aa8ca8fd519 100644
 --- a/src/vs/code/electron-main/app.ts
 +++ b/src/vs/code/electron-main/app.ts
-@@ -705,3 +705,3 @@ export class CodeApplication extends Disposable {
+@@ -702,3 +702,3 @@ export class CodeApplication extends Disposable {
  		mark('code/willStartCodeApplication');
 -		this.logService.debug('Starting VS Code');
 +		this.logService.debug('Starting BradfordCode');
@@ -628,11 +628,11 @@ index ead93df79f4..54914e92b9d 100644
 +			description: localize('enableWindowsBackgroundUpdates', "Enable to download and install new BradfordCode versions in the background."),
  			included: isWindows && !isWeb
 diff --git a/src/vs/platform/update/electron-main/abstractUpdateService.ts b/src/vs/platform/update/electron-main/abstractUpdateService.ts
-index 05c7afaec9e..f5222a2f55a 100644
+index 364f1d1572f..2d8b77a3cfe 100644
 --- a/src/vs/platform/update/electron-main/abstractUpdateService.ts
 +++ b/src/vs/platform/update/electron-main/abstractUpdateService.ts
-@@ -84,3 +84,3 @@ export type UpdateErrorClassification = {
- 	earlyStaging?: { classification: 'SystemMetaData'; purpose: 'FeatureInsight'; isMeasurement: true; comment: 'Whether macOS early update staging was enabled for the active update attempt.' };
+@@ -105,3 +105,3 @@ export type UpdateErrorClassification = {
+ 	isOverwrite?: { classification: 'SystemMetaData'; purpose: 'FeatureInsight'; isMeasurement: true; comment: 'Whether the failed download was overwriting a previously ready update.' };
 -	comment: 'This is used to know how often VS Code updates have failed.';
 +	comment: 'This is used to know how often BradfordCode updates have failed.';
  };
@@ -737,33 +737,33 @@ index e342f838f40..98e500bc63e 100644
 +		throw new Error('Unable to create the BradfordCode workbench more than once.');
  	} else {
 diff --git a/src/vs/workbench/browser/workbench.contribution.ts b/src/vs/workbench/browser/workbench.contribution.ts
-index 47caebb5b57..90be4f3ed4a 100644
+index 1750539f182..0770039125a 100644
 --- a/src/vs/workbench/browser/workbench.contribution.ts
 +++ b/src/vs/workbench/browser/workbench.contribution.ts
-@@ -919,3 +919,3 @@ const registry = Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Con
+@@ -937,3 +937,3 @@ const registry = Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Con
  		localize('profileName', "`${profileName}`: name of the profile in which the workspace is opened (e.g. Data Science (Profile)). Ignored if default profile is used."),
 -		localize('appName', "`${appName}`: e.g. VS Code."),
 +		localize('appName', "`${appName}`: e.g. BradfordCode."),
  		localize('remoteName', "`${remoteName}`: e.g. SSH"),
 diff --git a/src/vs/workbench/common/contextkeys.ts b/src/vs/workbench/common/contextkeys.ts
-index f7df36e5916..a8475d6d713 100644
+index 897c1f37ba4..bf07a625f1d 100644
 --- a/src/vs/workbench/common/contextkeys.ts
 +++ b/src/vs/workbench/common/contextkeys.ts
-@@ -46,3 +46,3 @@ export const EmbedderIdentifierContext = new RawContextKey<string | undefined>('
+@@ -47,3 +47,3 @@ export const EmbedderIdentifierContext = new RawContextKey<string | undefined>('
  
 -export const InAutomationContext = new RawContextKey<boolean>('inAutomation', false, localize('inAutomation', "Whether VS Code is running under automation/smoke test"));
 +export const InAutomationContext = new RawContextKey<boolean>('inAutomation', false, localize('inAutomation', "Whether BradfordCode is running under automation/smoke test"));
  
 diff --git a/src/vs/workbench/contrib/chat/browser/chat.shared.contribution.ts b/src/vs/workbench/contrib/chat/browser/chat.shared.contribution.ts
-index 640dc7d9a30..001b69b5ceb 100644
+index 10336f08d8f..01693e7c0a1 100644
 --- a/src/vs/workbench/contrib/chat/browser/chat.shared.contribution.ts
 +++ b/src/vs/workbench/contrib/chat/browser/chat.shared.contribution.ts
-@@ -1178,3 +1178,3 @@ configurationRegistry.registerConfiguration({
+@@ -1188,3 +1188,3 @@ configurationRegistry.registerConfiguration({
  				nls.localize('chat.mcp.access.none', "No access to MCP servers."),
 -				nls.localize('chat.mcp.access.registry', "Allows access to MCP servers listed in the registry that VS Code is connected to."),
 +				nls.localize('chat.mcp.access.registry', "Allows access to MCP servers listed in the registry that BradfordCode is connected to."),
  				nls.localize('chat.mcp.access.any', "Allow access to any installed MCP server.")
-@@ -1205,3 +1205,3 @@ configurationRegistry.registerConfiguration({
+@@ -1215,3 +1215,3 @@ configurationRegistry.registerConfiguration({
  						{
 -							key: 'chat.mcp.access.registry', value: nls.localize('chat.mcp.access.registry', "Allows access to MCP servers listed in the registry that VS Code is connected to."),
 +							key: 'chat.mcp.access.registry', value: nls.localize('chat.mcp.access.registry', "Allows access to MCP servers listed in the registry that BradfordCode is connected to."),
@@ -787,7 +787,7 @@ index ac80d7df713..603d72e00d5 100644
 + * Maps Claude tool names to their BradfordCode tool equivalents.
   */
 diff --git a/src/vs/workbench/contrib/chat/common/promptSyntax/languageProviders/promptValidator.ts b/src/vs/workbench/contrib/chat/common/promptSyntax/languageProviders/promptValidator.ts
-index edec8491e8f..98e9b7c256c 100644
+index f6ae5fffa0c..bd4920b0e21 100644
 --- a/src/vs/workbench/contrib/chat/common/promptSyntax/languageProviders/promptValidator.ts
 +++ b/src/vs/workbench/contrib/chat/common/promptSyntax/languageProviders/promptValidator.ts
 @@ -589,5 +589,5 @@ export class PromptValidator {
@@ -818,30 +818,30 @@ index 0b9ced32f77..b5ed71347fa 100644
 +						description: nls.localize('debugServer', "For debug extension development only: if a port is specified BradfordCode tries to connect to a debug adapter running in server mode"),
  						default: 4711
 diff --git a/src/vs/workbench/contrib/extensions/browser/extensions.contribution.ts b/src/vs/workbench/contrib/extensions/browser/extensions.contribution.ts
-index 65d2986b962..98ba1a11509 100644
+index 318a83fa707..10b5ce8730e 100644
 --- a/src/vs/workbench/contrib/extensions/browser/extensions.contribution.ts
 +++ b/src/vs/workbench/contrib/extensions/browser/extensions.contribution.ts
-@@ -430,3 +430,3 @@ CommandsRegistry.registerCommand({
+@@ -429,3 +429,3 @@ CommandsRegistry.registerCommand({
  				description: '(optional) Options for installing the extension. Object with the following properties: ' +
 -					'`installOnlyNewlyAddedFromExtensionPackVSIX`: When enabled, VS Code installs only newly added extensions from the extension pack VSIX. This option is considered only when installing VSIX. ',
 +					'`installOnlyNewlyAddedFromExtensionPackVSIX`: When enabled, BradfordCode installs only newly added extensions from the extension pack VSIX. This option is considered only when installing VSIX. ',
  				isOptional: true,
-@@ -437,3 +437,3 @@ CommandsRegistry.registerCommand({
+@@ -436,3 +436,3 @@ CommandsRegistry.registerCommand({
  							'type': 'boolean',
 -							'description': localize('workbench.extensions.installExtension.option.installOnlyNewlyAddedFromExtensionPackVSIX', "When enabled, VS Code installs only newly added extensions from the extension pack VSIX. This option is considered only while installing a VSIX."),
 +							'description': localize('workbench.extensions.installExtension.option.installOnlyNewlyAddedFromExtensionPackVSIX', "When enabled, BradfordCode installs only newly added extensions from the extension pack VSIX. This option is considered only while installing a VSIX."),
  							default: false
-@@ -442,3 +442,3 @@ CommandsRegistry.registerCommand({
+@@ -441,3 +441,3 @@ CommandsRegistry.registerCommand({
  							'type': 'boolean',
 -							'description': localize('workbench.extensions.installExtension.option.installPreReleaseVersion', "When enabled, VS Code installs the pre-release version of the extension if available."),
 +							'description': localize('workbench.extensions.installExtension.option.installPreReleaseVersion', "When enabled, BradfordCode installs the pre-release version of the extension if available."),
  							default: false
-@@ -447,3 +447,3 @@ CommandsRegistry.registerCommand({
+@@ -446,3 +446,3 @@ CommandsRegistry.registerCommand({
  							'type': 'boolean',
 -							'description': localize('workbench.extensions.installExtension.option.donotSync', "When enabled, VS Code do not sync this extension when Settings Sync is on."),
 +							'description': localize('workbench.extensions.installExtension.option.donotSync', "When enabled, BradfordCode do not sync this extension when Settings Sync is on."),
  							default: false
-@@ -934,4 +934,4 @@ class ExtensionsContributions extends Disposable implements IWorkbenchContributi
+@@ -935,4 +935,4 @@ class ExtensionsContributions extends Disposable implements IWorkbenchContributi
  						Severity.Info,
 -						vsixs.length > 1 ? localize('InstallVSIXs.successReload', "Completed installing extensions. Please reload Visual Studio Code to enable them.")
 -							: localize('InstallVSIXAction.successReload', "Completed installing extension. Please reload Visual Studio Code to enable it."),
@@ -962,10 +962,10 @@ index b533feb123b..42539bde85f 100644
 +	`// ${nls.localize('doc', 'Open BradfordCode and run "Developer: Inspect Key Mappings (JSON)" from Command Palette.')}`,
  	``,
 diff --git a/src/vs/workbench/contrib/tasks/browser/abstractTaskService.ts b/src/vs/workbench/contrib/tasks/browser/abstractTaskService.ts
-index f6eeb9130ab..40179de388b 100644
+index 3731c8fc6f3..03156bcea0a 100644
 --- a/src/vs/workbench/contrib/tasks/browser/abstractTaskService.ts
 +++ b/src/vs/workbench/contrib/tasks/browser/abstractTaskService.ts
-@@ -3511,3 +3511,3 @@ export abstract class AbstractTaskService extends Disposable implements ITaskSer
+@@ -3512,3 +3512,3 @@ export abstract class AbstractTaskService extends Disposable implements ITaskSer
  						if (response.code && response.code === TerminateResponseCode.ProcessNotFound) {
 -							this._notificationService.error(nls.localize('TerminateAction.noProcess', 'The launched process doesn\'t exist anymore. If the task spawned background tasks exiting VS Code might result in orphaned processes.'));
 +							this._notificationService.error(nls.localize('TerminateAction.noProcess', 'The launched process doesn\'t exist anymore. If the task spawned background tasks exiting BradfordCode might result in orphaned processes.'));
@@ -994,16 +994,16 @@ index f063bfc0672..f17ee737c6d 100644
 +			description: nls.localize('JsonSchema.tasks.promptOnClose', 'Whether the user is prompted when BradfordCode closes with a running task.'),
  			default: false
 diff --git a/src/vs/workbench/contrib/terminal/browser/terminalView.ts b/src/vs/workbench/contrib/terminal/browser/terminalView.ts
-index 8f2d71e5e2a..3b64baea533 100644
+index 67a105cce4b..b20ba390c3d 100644
 --- a/src/vs/workbench/contrib/terminal/browser/terminalView.ts
 +++ b/src/vs/workbench/contrib/terminal/browser/terminalView.ts
-@@ -210,3 +210,3 @@ export class TerminalViewPane extends ViewPane {
+@@ -211,3 +211,3 @@ export class TerminalViewPane extends ViewPane {
  					}];
 -					this._notificationService.prompt(Severity.Warning, nls.localize('terminal.monospaceOnly', "The terminal only supports monospace fonts. Be sure to restart VS Code if this is a newly installed font."), choices);
 +					this._notificationService.prompt(Severity.Warning, nls.localize('terminal.monospaceOnly', "The terminal only supports monospace fonts. Be sure to restart BradfordCode if this is a newly installed font."), choices);
  				}
 diff --git a/src/vs/workbench/contrib/terminal/common/scripts/shellIntegration-bash.sh b/src/vs/workbench/contrib/terminal/common/scripts/shellIntegration-bash.sh
-index eb2e680a21e..15d0e42aa40 100644
+index 1a9073f7715..1b1e5c2b558 100644
 --- a/src/vs/workbench/contrib/terminal/common/scripts/shellIntegration-bash.sh
 +++ b/src/vs/workbench/contrib/terminal/common/scripts/shellIntegration-bash.sh
 @@ -107,3 +107,3 @@ if [ -z "${VSCODE_PYTHON_AUTOACTIVATE_GUARD:-}" ]; then
@@ -1012,7 +1012,7 @@ index eb2e680a21e..15d0e42aa40 100644
 +			builtin printf '\x1b[0m\x1b[7m * \x1b[0;103m BradfordCode Python bash activation failed with exit code %d \x1b[0m' "$__vsc_activation_status"
  		fi
 diff --git a/src/vs/workbench/contrib/terminal/common/scripts/shellIntegration-rc.zsh b/src/vs/workbench/contrib/terminal/common/scripts/shellIntegration-rc.zsh
-index 3fde73443af..e9774261145 100644
+index 98ac8902051..f49ebf39ee9 100644
 --- a/src/vs/workbench/contrib/terminal/common/scripts/shellIntegration-rc.zsh
 +++ b/src/vs/workbench/contrib/terminal/common/scripts/shellIntegration-rc.zsh
 @@ -78,3 +78,3 @@ if [ -z "${VSCODE_PYTHON_AUTOACTIVATE_GUARD:-}" ]; then
@@ -1021,7 +1021,7 @@ index 3fde73443af..e9774261145 100644
 +			builtin printf '\x1b[0m\x1b[7m * \x1b[0;103m BradfordCode Python zsh activation failed with exit code %d \x1b[0m' "$__vsc_activation_status"
  		fi
 diff --git a/src/vs/workbench/contrib/terminal/common/scripts/shellIntegration.fish b/src/vs/workbench/contrib/terminal/common/scripts/shellIntegration.fish
-index f87fc7623ff..15ffe678d20 100644
+index 3dbeb413f36..2a17803d90e 100644
 --- a/src/vs/workbench/contrib/terminal/common/scripts/shellIntegration.fish
 +++ b/src/vs/workbench/contrib/terminal/common/scripts/shellIntegration.fish
 @@ -94,3 +94,3 @@ if not set -q VSCODE_PYTHON_AUTOACTIVATE_GUARD
@@ -1035,7 +1035,7 @@ index f87fc7623ff..15ffe678d20 100644
 +function __vsc_esc -d "Emit escape sequences for BradfordCode shell integration"
  	builtin printf "\e]633;%s\a" (string join ";" -- $argv)
 diff --git a/src/vs/workbench/contrib/terminal/common/scripts/shellIntegration.ps1 b/src/vs/workbench/contrib/terminal/common/scripts/shellIntegration.ps1
-index 72a329b8e39..2399d553113 100644
+index 784d2f46af1..13a123c400e 100644
 --- a/src/vs/workbench/contrib/terminal/common/scripts/shellIntegration.ps1
 +++ b/src/vs/workbench/contrib/terminal/common/scripts/shellIntegration.ps1
 @@ -87,3 +87,3 @@ if (-not $env:VSCODE_PYTHON_AUTOACTIVATE_GUARD) {
@@ -1102,19 +1102,19 @@ index dc20533be3f..b97acfc7530 100644
 +		markdownDescription: localize('terminal.integrated.autoReplies', "A set of messages that, when encountered in the terminal, will be automatically responded to. Provided the message is specific enough, this can help automate away common responses.\n\nRemarks:\n\n- Use {0} to automatically respond to the terminate batch job prompt on Windows.\n- The message includes escape sequences so the reply might not happen with styled text.\n- Each reply can only happen once every second.\n- Use {1} in the reply to mean the enter key.\n- To unset a default key, set the value to null.\n- Restart BradfordCode if new don't apply.", '`"Terminate batch job (Y/N)": "Y\\r"`', '`"\\r"`'),
  		type: 'object',
 diff --git a/src/vs/workbench/contrib/terminalContrib/chatAgentTools/browser/tools/task/createAndRunTaskTool.ts b/src/vs/workbench/contrib/terminalContrib/chatAgentTools/browser/tools/task/createAndRunTaskTool.ts
-index b6159f35fc6..c29c1d6890d 100644
+index d6adc80fcb6..ed2f2e083c2 100644
 --- a/src/vs/workbench/contrib/terminalContrib/chatAgentTools/browser/tools/task/createAndRunTaskTool.ts
 +++ b/src/vs/workbench/contrib/terminalContrib/chatAgentTools/browser/tools/task/createAndRunTaskTool.ts
-@@ -317,3 +317,3 @@ export const CreateAndRunTaskToolData: IToolData = {
+@@ -301,3 +301,3 @@ export const CreateAndRunTaskToolData: IToolData = {
  						'type': 'array',
 -						'description': `The problem matcher to use to parse task output for errors and warnings. Can be a predefined matcher like '$tsc' (TypeScript), '$eslint - stylish', '$gcc', etc., or a custom pattern defined in tasks.json. This helps VS Code display errors in the Problems panel and enables quick navigation to error locations.`,
 +						'description': `The problem matcher to use to parse task output for errors and warnings. Can be a predefined matcher like '$tsc' (TypeScript), '$eslint - stylish', '$gcc', etc., or a custom pattern defined in tasks.json. This helps BradfordCode display errors in the Problems panel and enables quick navigation to error locations.`,
  						'items': {
 diff --git a/src/vs/workbench/contrib/terminalContrib/chatAgentTools/browser/tools/task/runTaskTool.ts b/src/vs/workbench/contrib/terminalContrib/chatAgentTools/browser/tools/task/runTaskTool.ts
-index 5fc22b73860..e02cab68eb8 100644
+index 937a0c097aa..a12f5160bf9 100644
 --- a/src/vs/workbench/contrib/terminalContrib/chatAgentTools/browser/tools/task/runTaskTool.ts
 +++ b/src/vs/workbench/contrib/terminalContrib/chatAgentTools/browser/tools/task/runTaskTool.ts
-@@ -171,3 +171,3 @@ export const RunTaskToolData: IToolData = {
+@@ -172,3 +172,3 @@ export const RunTaskToolData: IToolData = {
  	displayName: localize('runInTerminalTool.displayName', 'Run Task'),
 -	modelDescription: `Runs a VS Code task.\n\n- If you see that an appropriate task exists for building or running code, prefer to use this tool to run the task instead of using the ${TerminalToolId.RunInTerminal} tool.\n- Make sure that any appropriate build or watch task is running before trying to run tests or execute code.\n- If the user asks to run a task, use this tool to do so.`,
 +	modelDescription: `Runs a BradfordCode task.\n\n- If you see that an appropriate task exists for building or running code, prefer to use this tool to run the task instead of using the ${TerminalToolId.RunInTerminal} tool.\n- Make sure that any appropriate build or watch task is running before trying to run tests or execute code.\n- If the user asks to run a task, use this tool to do so.`,
@@ -1129,17 +1129,17 @@ index da233362800..98364e417e6 100644
 +				message = localize('terminal.voice.installSpeechExtension', "Would you like to install 'BradfordCode Speech' extension from 'Microsoft'?");
  				run = () => commandService.executeCommand('workbench.extensions.installExtension', 'ms-vscode.vscode-speech');
 diff --git a/src/vs/workbench/contrib/update/browser/update.ts b/src/vs/workbench/contrib/update/browser/update.ts
-index bea9eec12f7..dd45fece489 100644
+index d472da0348f..0374e44ad26 100644
 --- a/src/vs/workbench/contrib/update/browser/update.ts
 +++ b/src/vs/workbench/contrib/update/browser/update.ts
-@@ -421,4 +421,4 @@ export class SwitchProductQualityContribution extends Disposable implements IWor
+@@ -427,4 +427,4 @@ export class SwitchProductQualityContribution extends Disposable implements IWor
  							detail: newQuality === 'insider' ?
 -								nls.localize('relaunchDetailInsiders', "Press the reload button to switch to the Insiders version of VS Code.") :
 -								nls.localize('relaunchDetailStable', "Press the reload button to switch to the Stable version of VS Code."),
 +								nls.localize('relaunchDetailInsiders', "Press the reload button to switch to the Insiders version of BradfordCode.") :
 +								nls.localize('relaunchDetailStable', "Press the reload button to switch to the Stable version of BradfordCode."),
  							primaryButton: nls.localize({ key: 'reload', comment: ['&& denotes a mnemonic'] }, "&&Reload")
-@@ -457,3 +457,3 @@ export class SwitchProductQualityContribution extends Disposable implements IWor
+@@ -463,3 +463,3 @@ export class SwitchProductQualityContribution extends Disposable implements IWor
  						message: nls.localize('selectSyncService.message', "Choose the settings sync service to use after changing the version"),
 -						detail: nls.localize('selectSyncService.detail', "The Insiders version of VS Code will synchronize your settings, keybindings, extensions, snippets and UI State using separate insiders settings sync service by default."),
 +						detail: nls.localize('selectSyncService.detail', "The Insiders version of BradfordCode will synchronize your settings, keybindings, extensions, snippets and UI State using separate insiders settings sync service by default."),
@@ -1159,7 +1159,7 @@ index 393c8c36a12..a8e359db224 100644
 +		content += `// By default, BradfordCode trusts "localhost".\n`;
  	}
 diff --git a/src/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.contribution.ts b/src/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.contribution.ts
-index 4900a29b6ea..35de3506650 100644
+index ca1f60615df..93ed3f2b15f 100644
 --- a/src/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.contribution.ts
 +++ b/src/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.contribution.ts
 @@ -49,3 +49,3 @@ registerAction2(class extends Action2 {
@@ -1327,10 +1327,10 @@ index 7a870e4010d..fd76dda25f2 100644
 +						type: 'svg', altText: 'BradfordCode extension marketplace with featured language extensions', path: 'extensions.svg'
  					},
 diff --git a/src/vs/workbench/contrib/welcomeOnboarding/browser/onboardingVariationA.ts b/src/vs/workbench/contrib/welcomeOnboarding/browser/onboardingVariationA.ts
-index 9e1123d6c7b..5fe4bada40e 100644
+index db39420ddac..76d7c8c75c9 100644
 --- a/src/vs/workbench/contrib/welcomeOnboarding/browser/onboardingVariationA.ts
 +++ b/src/vs/workbench/contrib/welcomeOnboarding/browser/onboardingVariationA.ts
-@@ -184,3 +184,3 @@ export class OnboardingVariationA extends Disposable implements IOnboardingServi
+@@ -190,3 +190,3 @@ export class OnboardingVariationA extends Disposable implements IOnboardingServi
  		this.overlay.setAttribute('aria-modal', 'true');
 -		this.overlay.setAttribute('aria-label', localize('onboarding.a.aria', "Welcome to Visual Studio Code"));
 +		this.overlay.setAttribute('aria-label', localize('onboarding.a.aria', "Welcome to BradfordCode"));
@@ -1360,29 +1360,29 @@ index bdd30bf2171..cc397e9c95c 100644
 +Well if you have got this far then you will have touched on some of the editing features in BradfordCode.  But don't stop now :)  We have lots of additional [documentation](https://code.visualstudio.com/docs), [introductory videos](https://code.visualstudio.com/docs/getstarted/introvideos) and [tips and tricks](https://go.microsoft.com/fwlink/?linkid=852118) for the product that will help you learn how to use it.  And while you are here, here are a few additional things you can try:
  - Open the Integrated Terminal by pressing kb(workbench.action.terminal.toggleTerminal), then see what's possible by [reviewing the terminal documentation](https://code.visualstudio.com/docs/editor/integrated-terminal)
 diff --git a/src/vs/workbench/contrib/workspace/browser/workspace.contribution.ts b/src/vs/workbench/contrib/workspace/browser/workspace.contribution.ts
-index 4e864fbefef..56f3f35ebae 100644
+index e949e7b7da6..f49502c244e 100644
 --- a/src/vs/workbench/contrib/workspace/browser/workspace.contribution.ts
 +++ b/src/vs/workbench/contrib/workspace/browser/workspace.contribution.ts
-@@ -854,3 +854,3 @@ Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Configuration)
+@@ -857,3 +857,3 @@ Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Configuration)
  				default: true,
 -				description: localize('workspace.trust.description', "Controls whether or not Workspace Trust is enabled within VS Code."),
 +				description: localize('workspace.trust.description', "Controls whether or not Workspace Trust is enabled within BradfordCode."),
  				tags: [WORKSPACE_TRUST_SETTING_TAG],
-@@ -900,3 +900,3 @@ Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Configuration)
+@@ -903,3 +903,3 @@ Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Configuration)
  				default: true,
 -				markdownDescription: localize('workspace.trust.emptyWindow.description', "Controls whether or not the empty window is trusted by default within VS Code. When used with `#{0}#`, you can enable the full functionality of VS Code without prompting in an empty window.", WORKSPACE_TRUST_UNTRUSTED_FILES),
 +				markdownDescription: localize('workspace.trust.emptyWindow.description', "Controls whether or not the empty window is trusted by default within BradfordCode. When used with `#{0}#`, you can enable the full functionality of BradfordCode without prompting in an empty window.", WORKSPACE_TRUST_UNTRUSTED_FILES),
  				tags: [WORKSPACE_TRUST_SETTING_TAG],
 diff --git a/src/vs/workbench/electron-browser/desktop.contribution.ts b/src/vs/workbench/electron-browser/desktop.contribution.ts
-index be2954be907..a53b22d962a 100644
+index 0580fa6a273..906353e5675 100644
 --- a/src/vs/workbench/electron-browser/desktop.contribution.ts
 +++ b/src/vs/workbench/electron-browser/desktop.contribution.ts
-@@ -454,3 +454,3 @@ import product from '../../platform/product/common/product.js';
+@@ -453,3 +453,3 @@ import product from '../../platform/product/common/product.js';
  				type: 'boolean',
 -				description: localize('argv.disableChromiumSandbox', "Disables the Chromium sandbox. This is useful when running VS Code as elevated on Linux and running under Applocker on Windows.")
 +				description: localize('argv.disableChromiumSandbox', "Disables the Chromium sandbox. This is useful when running BradfordCode as elevated on Linux and running under Applocker on Windows.")
  			},
-@@ -458,3 +458,3 @@ import product from '../../platform/product/common/product.js';
+@@ -457,3 +457,3 @@ import product from '../../platform/product/common/product.js';
  				type: 'boolean',
 -				description: localize('argv.useInMemorySecretStorage', "Ensures that an in-memory store will be used for secret storage instead of using the OS's credential store. This is often used when running VS Code extension tests or when you're experiencing difficulties with the credential store.")
 +				description: localize('argv.useInMemorySecretStorage', "Ensures that an in-memory store will be used for secret storage instead of using the OS's credential store. This is often used when running BradfordCode extension tests or when you're experiencing difficulties with the credential store.")
@@ -1464,7 +1464,7 @@ index dcd36612cc6..3d1919386e0 100644
 +						label: nls.localize('relaunch', "Relaunch BradfordCode"),
  						run: () => {
 diff --git a/src/vs/workbench/services/userDataProfile/browser/userDataProfileManagement.ts b/src/vs/workbench/services/userDataProfile/browser/userDataProfileManagement.ts
-index ca41019bcb4..6f81d18c29c 100644
+index 2c995456ec8..3492f6732d4 100644
 --- a/src/vs/workbench/services/userDataProfile/browser/userDataProfileManagement.ts
 +++ b/src/vs/workbench/services/userDataProfile/browser/userDataProfileManagement.ts
 @@ -209,3 +209,3 @@ export class UserDataProfileManagementService extends Disposable implements IUse

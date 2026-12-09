@@ -278,6 +278,17 @@ Then `git diff` the lockfile into the patch.
   `@vscodium/vsce@3.6.1` still depends on it and the `build/` postinstall died
   with `ERR_PNPM_IGNORED_BUILDS`. `00-vsce-use-custom-lib` now re-adds it.
   This class only shows up in `ci-verify.sh`, never in a dry-apply.
+- A dependency line that upstream both **moves and re-versions** loses the
+  patch's deletion of it without any conflict. 1.150.0 moved
+  `@microsoft/copilot-sdk` within root `package.json` dependencies; the
+  cherry-picked `51-ext-copilot-remove-it` conflicted only on the neighbouring
+  `@devcontainers/cli` line, and the SDK dependency silently stayed. Grep the
+  resolved `package.json` for every dependency the old patch removed.
+- When upstream bumps a package we swap for a `@vscodium/*` fork, check the
+  fork still has every API upstream now calls. 1.150.0 bumped `native-keymap`
+  to 3.5.0 and started calling `getKeyboardLayouts()` (Wayland multi-layout),
+  which no `@vscodium/native-keymap` release has; `20-keymap-use-custom-lib`
+  now calls it optionally via a local helper.
 - When upstream drops the dependency a patch exists to move or swap (1.147.0
   removed `tree-sitter` from `build/package.json`, emptying the old
   `30-build-add-missing-dependencies`), delete the patch rather than rebasing it.

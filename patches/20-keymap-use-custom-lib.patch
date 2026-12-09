@@ -16,25 +16,25 @@ index 8e76deb87c6..fbfbf2c2d93 100644
 +!@vscodium/native-keymap/build/Release/*.node
  
 diff --git a/eslint.config.js b/eslint.config.js
-index 7a856258ae2..54ad5ea0a89 100644
+index 226f437039a..0d72c654376 100644
 --- a/eslint.config.js
 +++ b/eslint.config.js
-@@ -1544,3 +1544,3 @@ export default [
+@@ -1563,3 +1563,3 @@ export default [
  						'node:v8',
 -						'native-keymap',
 +						'@vscodium/native-keymap',
  						'net',
 diff --git a/package.json b/package.json
-index a9b115dfb5b..95a583459e8 100644
+index 4e8c571e857..79407b26512 100644
 --- a/package.json
 +++ b/package.json
-@@ -166,3 +166,3 @@
+@@ -167,3 +167,3 @@
      "native-is-elevated": "0.9.0",
--    "native-keymap": "^3.4.0",
+-    "native-keymap": "^3.5.0",
 +    "@vscodium/native-keymap": "3.3.7-258424",
-     "node-pty": "^1.2.0-beta.18",
+     "node-pty": "^1.2.0-beta.19",
 diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
-index f7685502aa0..a996df52a06 100644
+index 72feecf4a7e..0deed434ee1 100644
 --- a/pnpm-lock.yaml
 +++ b/pnpm-lock.yaml
 @@ -282,2 +282,5 @@ importers:
@@ -46,40 +46,40 @@ index f7685502aa0..a996df52a06 100644
 @@ -345,5 +348,2 @@ importers:
          version: 0.9.0
 -      native-keymap:
--        specifier: ^3.4.0
--        version: 3.4.0
+-        specifier: ^3.5.0
+-        version: 3.5.0
        node-pty:
-@@ -5886,2 +5886,5 @@ packages:
+@@ -5818,2 +5818,5 @@ packages:
  
 +  '@vscodium/native-keymap@3.3.7-258424':
 +    resolution: {integrity: sha512-HZ20QfExV0kE2l939yE3wn0LezSV7BcpxOFmlUMUHBQbdANMSLkwzo6Zw1xOEZDoYm3VTDHt8/+WwLBR2MpA3A==}
 +
    '@webassemblyjs/ast@1.14.1':
-@@ -9645,5 +9648,2 @@ packages:
+@@ -9577,5 +9580,2 @@ packages:
  
--  native-keymap@3.4.0:
--    resolution: {integrity: sha512-xSC6Pyzmjn534oh17R+VyAdK5D/ceM04K36PfHbgRT8ClwiRjHGCbGAjqBpetR4BXZ7NyUMFu/l4njWCNuFUTg==}
+-  native-keymap@3.5.0:
+-    resolution: {integrity: sha512-exekizmRwj2a0Gr+9/8OjnXQjGPo6yXwkFkIo5SWpw7JQmECfa+sXTWKA21UW7LmQ3OByvJlmr+cHlsHCPkmZw==}
 -
    ncp@2.0.0:
-@@ -16589,2 +16589,4 @@ snapshots:
+@@ -16484,2 +16484,4 @@ snapshots:
  
 +  '@vscodium/native-keymap@3.3.7-258424': {}
 +
    '@webassemblyjs/ast@1.14.1':
-@@ -20923,4 +20925,2 @@ snapshots:
+@@ -20818,4 +20820,2 @@ snapshots:
  
--  native-keymap@3.4.0: {}
+-  native-keymap@3.5.0: {}
 -
    ncp@2.0.0: {}
 diff --git a/pnpm-workspace.yaml b/pnpm-workspace.yaml
-index a0190ecfbcc..dafa6490745 100644
+index 1d3d13de57f..8e530cb255f 100644
 --- a/pnpm-workspace.yaml
 +++ b/pnpm-workspace.yaml
 @@ -127,3 +127,3 @@ allowBuilds:
    native-is-elevated@0.9.0: true
--  native-keymap@3.4.0: true
+-  native-keymap@3.5.0: true
 +  '@vscodium/native-keymap@3.3.7-258424': true
-   node-pty@1.2.0-beta.18: true
+   node-pty@1.2.0-beta.19: true
 diff --git a/src/vs/platform/environment/test/node/nativeModules.integrationTest.ts b/src/vs/platform/environment/test/node/nativeModules.integrationTest.ts
 index 4b0ef7f29aa..90667682d76 100644
 --- a/src/vs/platform/environment/test/node/nativeModules.integrationTest.ts
@@ -98,7 +98,7 @@ index 4b0ef7f29aa..90667682d76 100644
 +		assert.ok(result, testErrorMessage('@vscodium/native-keymap'));
  	});
 diff --git a/src/vs/platform/keyboardLayout/electron-main/keyboardLayoutMainService.ts b/src/vs/platform/keyboardLayout/electron-main/keyboardLayoutMainService.ts
-index f070d8ad38c..a2318d9f537 100644
+index 34d10a82d34..118c2dd8efd 100644
 --- a/src/vs/platform/keyboardLayout/electron-main/keyboardLayoutMainService.ts
 +++ b/src/vs/platform/keyboardLayout/electron-main/keyboardLayoutMainService.ts
 @@ -5,3 +5,3 @@
@@ -106,8 +106,22 @@ index f070d8ad38c..a2318d9f537 100644
 -import type * as nativeKeymap from 'native-keymap';
 +import type * as nativeKeymap from '@vscodium/native-keymap';
  import * as platform from '../../../base/common/platform.js';
-@@ -58,3 +58,3 @@ export class KeyboardLayoutMainService extends Disposable implements INativeKeyb
+@@ -60,3 +60,3 @@ export class KeyboardLayoutMainService extends Disposable implements INativeKeyb
  	private async _doInitialize(): Promise<void> {
 -		const nativeKeymapMod = await import('native-keymap');
 +		const nativeKeymapMod = await import('@vscodium/native-keymap');
  
+@@ -92,3 +92,3 @@ export class KeyboardLayoutMainService extends Disposable implements INativeKeyb
+ 		const keyboardLayoutInfo = nativeKeymapMod.getCurrentKeyboardLayout();
+-		const keyboardLayouts = this._readAllLayouts ? nativeKeymapMod.getKeyboardLayouts() : [];
++		const keyboardLayouts = this._readAllLayouts ? readAllKeyboardLayouts(nativeKeymapMod) : [];
+ 		if (keyboardLayouts.length < 2) {
+@@ -121 +121,8 @@ export class KeyboardLayoutMainService extends Disposable implements INativeKeyb
+ }
++
++// @vscodium/native-keymap does not provide getKeyboardLayouts() (added in native-keymap 3.5.0);
++// without it only the active layout is read, as before 1.150.0.
++function readAllKeyboardLayouts(nativeKeymapMod: typeof nativeKeymap): { info: nativeKeymap.IKeyboardLayoutInfo; mapping: nativeKeymap.IKeyboardMapping }[] {
++	const mod: typeof nativeKeymap & { getKeyboardLayouts?(): { info: nativeKeymap.IKeyboardLayoutInfo; mapping: nativeKeymap.IKeyboardMapping }[] } = nativeKeymapMod;
++	return mod.getKeyboardLayouts?.() ?? [];
++}
