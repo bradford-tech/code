@@ -318,6 +318,18 @@ new upstream files will not show up as conflicts.
   reading one field to nine, and the inherited `{ kind: ... }` alias applied
   cleanly then failed the build with ten TS2339s. Grep every property access
   against the alias.
+- **A bare `any` alias breaks callbacks.** Under `noImplicitAny`, a callback
+  on a value derived from an `any` alias (`rpc.foo(x).catch(error => …)`,
+  `d.toolRequests?.some(request => …)`, `s.fields.map(f => …)`) gets no
+  contextual type and fails with TS7006. 1.151.0's new
+  `copilotNextActionPrediction.ts` hit twelve of these. Give the alias a
+  minimal structural stand-in (methods returning `Promise<any>`, arrays typed
+  as arrays), or annotate the callback parameter.
+- **New upstream tests of removed code.** Upstream adds tests to files we
+  keep (1.151.0: `extensions/github/src/test/github.test.ts` imports the
+  `copyVscodeDevLink` that `00-ext-github-remove-vscodedev` deletes). The
+  dangling-import check finds the missing module; also grep for removed
+  *exports* of modules that still exist.
 
 ## Pin consistency
 
