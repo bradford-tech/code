@@ -1,5 +1,5 @@
 diff --git a/extensions/github/package.json b/extensions/github/package.json
-index da555bb3953..7eb00cf795d 100644
+index ff04e6c3910..d7b05da5da3 100644
 --- a/extensions/github/package.json
 +++ b/extensions/github/package.json
 @@ -44,19 +44,2 @@
@@ -65,50 +65,54 @@ index da555bb3953..7eb00cf795d 100644
 -      "editor/context/share": [
 -        {
 -          "command": "github.copyVscodeDevLink",
--          "when": "github.hasGitHubRepo && resourceScheme != untitled && !isInEmbeddedEditor && remoteName != 'codespaces'",
+-          "when": "github.hasGitHubRepo && resourceScheme =~ /^(file|vscode-remote|vscode-notebook-cell|git)$/ && !isInEmbeddedEditor && remoteName != 'codespaces'",
 -          "group": "0_vscode@0"
 -        }
 -      ],
 -      "explorer/context/share": [
 -        {
 -          "command": "github.copyVscodeDevLinkWithoutRange",
--          "when": "github.hasGitHubRepo && resourceScheme != untitled && !isInEmbeddedEditor && remoteName != 'codespaces'",
+-          "when": "github.hasGitHubRepo && resourceScheme =~ /^(file|vscode-remote|vscode-notebook-cell|git)$/ && !isInEmbeddedEditor && remoteName != 'codespaces'",
 -          "group": "0_vscode@0"
 -        }
 -      ],
 -      "editor/lineNumber/context": [
 -        {
 -          "command": "github.copyVscodeDevLink",
--          "when": "github.hasGitHubRepo && resourceScheme != untitled && activeEditor == workbench.editors.files.textFileEditor && config.editor.lineNumbers == on && remoteName != 'codespaces'",
+-          "when": "github.hasGitHubRepo && resourceScheme =~ /^(file|vscode-remote|vscode-notebook-cell|git)$/ && activeEditor == workbench.editors.files.textFileEditor && config.editor.lineNumbers == on && remoteName != 'codespaces'",
 -          "group": "1_cutcopypaste@2"
 -        },
 -        {
 -          "command": "github.copyVscodeDevLink",
--          "when": "github.hasGitHubRepo && resourceScheme != untitled && activeEditor == workbench.editor.notebook && remoteName != 'codespaces'",
+-          "when": "github.hasGitHubRepo && resourceScheme =~ /^(file|vscode-remote|vscode-notebook-cell|git)$/ && activeEditor == workbench.editor.notebook && remoteName != 'codespaces'",
 -          "group": "1_cutcopypaste@2"
 -        }
 -      ],
 -      "editor/title/context/share": [
 -        {
 -          "command": "github.copyVscodeDevLinkWithoutRange",
--          "when": "github.hasGitHubRepo && resourceScheme != untitled && remoteName != 'codespaces'",
+-          "when": "github.hasGitHubRepo && resourceScheme =~ /^(file|vscode-remote|vscode-notebook-cell|git)$/ && remoteName != 'codespaces'",
 -          "group": "0_vscode@0"
 -        }
 -      ],
        "scm/historyItem/context": [
 diff --git a/extensions/github/src/commands.ts b/extensions/github/src/commands.ts
-index c8f1904ab6d..82d8f49c9ab 100644
+index d70980417e8..82d8f49c9ab 100644
 --- a/extensions/github/src/commands.ts
 +++ b/extensions/github/src/commands.ts
-@@ -10,30 +10,5 @@ import { publishRepository } from './publish.js';
+@@ -10,34 +10,5 @@ import { publishRepository } from './publish.js';
  import { DisposableStore, getRepositoryFromUrl } from './util.js';
 -import { LinkContext, getCommitLink, getLink, getVscodeDevHost } from './links.js';
 +import { getCommitLink } from './links.js';
  import { GitHubService } from './auth.js';
  
--async function copyVscodeDevLink(gitAPI: GitAPI, useSelection: boolean, context: LinkContext, includeRange = true) {
+-/**
+- * Copies the vscode.dev link of the resource of `context`, or else of the active editor.
+- * Without `useSelection`, as in File > Share, the link is to the repository, so it is copied whatever editor is active.
+- */
+-export async function copyVscodeDevLink(gitAPI: GitAPI, useSelection: boolean, context: LinkContext, includeRange = true) {
 -	try {
--		const permalink = await getLink(gitAPI, useSelection, true, getVscodeDevHost(), 'headlink', context, includeRange);
+-		const permalink = await getLink(gitAPI, useSelection, true, getVscodeDevHost(), 'headlink', context, includeRange, !useSelection);
 -		if (permalink) {
 -			return vscode.env.clipboard.writeText(permalink);
 -		}
@@ -121,7 +125,7 @@ index c8f1904ab6d..82d8f49c9ab 100644
 -
 -async function openVscodeDevLink(gitAPI: GitAPI): Promise<vscode.Uri | undefined> {
 -	try {
--		const headlink = await getLink(gitAPI, true, false, getVscodeDevHost(), 'headlink');
+-		const headlink = await getLink(gitAPI, true, false, getVscodeDevHost(), 'headlink', undefined, undefined, true);
 -		return headlink ? vscode.Uri.parse(headlink) : undefined;
 -	} catch (err) {
 -		if (!(err instanceof vscode.CancellationError)) {
@@ -132,7 +136,7 @@ index c8f1904ab6d..82d8f49c9ab 100644
 -}
 -
  interface ResolvedSessionRepo {
-@@ -187,14 +162,2 @@ export function registerCommands(gitAPI: GitAPI, githubService: GitHubService):
+@@ -191,14 +162,2 @@ export function registerCommands(gitAPI: GitAPI, githubService: GitHubService):
  
 -	disposables.add(vscode.commands.registerCommand('github.copyVscodeDevLink', async (context: LinkContext) => {
 -		return copyVscodeDevLink(gitAPI, true, context);
@@ -147,7 +151,7 @@ index c8f1904ab6d..82d8f49c9ab 100644
 -	}));
 -
  	disposables.add(vscode.commands.registerCommand('github.openOnGitHub', async (url: string, historyItemId: string) => {
-@@ -230,6 +193,2 @@ export function registerCommands(gitAPI: GitAPI, githubService: GitHubService):
+@@ -234,6 +193,2 @@ export function registerCommands(gitAPI: GitAPI, githubService: GitHubService):
  
 -	disposables.add(vscode.commands.registerCommand('github.openOnVscodeDev', async () => {
 -		return openVscodeDevLink(gitAPI);
@@ -185,3 +189,37 @@ index bd0854cdbf7..9b1c3a09c4d 100644
 -				env.openExternal(Uri.parse(link));
 -			}
  		}];
+diff --git a/extensions/github/src/test/github.test.ts b/extensions/github/src/test/github.test.ts
+index 80d9d5dd6e0..6c1e8ca926d 100644
+--- a/extensions/github/src/test/github.test.ts
++++ b/extensions/github/src/test/github.test.ts
+@@ -8,6 +8,5 @@ import * as os from 'os';
+ import * as path from 'path';
+-import { workspace, extensions, Uri, commands, window, env, NotebookData, NotebookCellData, NotebookCellKind } from 'vscode';
++import { workspace, extensions, Uri, commands, window, NotebookData, NotebookCellData, NotebookCellKind } from 'vscode';
+ import { findPullRequestTemplates, pickPullRequestTemplate } from '../pushErrorHandler.js';
+-import { getLink, getVscodeDevHost } from '../links.js';
+-import { copyVscodeDevLink } from '../commands.js';
++import { getLink } from '../links.js';
+ import type { API, Repository } from '../typings/git.d.ts';
+@@ -143,20 +142,2 @@ suite('github smoke test', function () {
+ 
+-		test('copies the repository link from File > Share when the active editor is not a file in a repository', async () => {
+-			const { gitAPI } = createGitAPI();
+-			const document = await workspace.openTextDocument({ content: 'untitled' });
+-			await window.showTextDocument(document);
+-			try {
+-				const copied = [];
+-				for (const useSelection of [false, true]) {
+-					await env.clipboard.writeText('unchanged');
+-					await copyVscodeDevLink(gitAPI, useSelection, undefined);
+-					copied.push(await env.clipboard.readText());
+-				}
+-
+-				// File > Share copies the repository link; the editor's own Copy vscode.dev Link copies nothing
+-				assert.deepStrictEqual(copied, [`${getVscodeDevHost()}/microsoft/vscode/blob/main`, 'unchanged']);
+-			} finally {
+-				await commands.executeCommand('workbench.action.revertAndCloseActiveEditor');
+-			}
+-		});
+ 
