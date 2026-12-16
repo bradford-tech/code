@@ -1,9 +1,9 @@
 {
-  "url": "https://github.com/bradford-tech/code/releases/download/1.150.08253/BradfordCode-darwin-arm64-1.150.08253.zip",
-  "name": "1.150.08253",
-  "version": "c1c08d4bc39acf595a956a93846b9cd257d466af",
-  "productVersion": "1.150.8253.0",
-  "hash": "c4ee7866ab80a2c977f7df253dc133d014afcd7d73a38f9ad65ce30bc4c4e95b",
-  "timestamp": 1796851316787,
+  "url": "https://github.com/bradford-tech/code/releases/download/1.151.08419/BradfordCode-darwin-arm64-1.151.08419.zip",
+  "name": "1.151.08419",
+  "version": "b0a88f1ae0e77a6c2f8c67a67ff4f514ab307a97",
+  "productVersion": "1.151.8419.0",
+  "hash": "4f1c817122d731116b4a1b481453b03847d975f8ee45c288b204923e1450ee0f",
+  "timestamp": 1797450173452,
   "supportsFastUpdate": true
 }
